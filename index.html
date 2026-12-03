@@ -205,7 +205,7 @@ audio.addEventListener('timeupdate', ()=>{ if(segEnd!==null && audio.currentTime
 audio.addEventListener('ended', ()=>{ segEnd=null; onTick && onTick(true); });
 function play(src, rate){
   segEnd = null;
-  try{ audio.pause(); audio.src = 'audio/'+src+'.mp3'; audio.playbackRate = rate||1; audio.play().catch(()=>{}); }catch(e){}
+  try{ audio.pause(); audio.src = src+'.mp3'; audio.playbackRate = rate||1; audio.play().catch(()=>{}); }catch(e){}
 }
 window.say = (id, suf) => {
   const seg = (TIMING.v||{})[id+'-'+suf]; if(!seg) return;
