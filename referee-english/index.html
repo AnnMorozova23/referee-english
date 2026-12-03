@@ -596,6 +596,10 @@ window.resetAll = () => { const doit=()=>{ S=blank(); save(); tab('home'); };
   if(inTG && tg.showConfirm) tg.showConfirm('Точно удалить весь прогресс?', ok=>ok&&doit()); else if(confirm('Точно удалить весь прогресс?')) doit(); };
 function alertMsg(m){ if(inTG && tg.showAlert) tg.showAlert(m); else alert(m); }
 
+</script>
+<script src="travel-data.js"></script>
+<script src="travel.js"></script>
+<script>
 /* ---------- Boot ---------- */
 // If a lesson got new words after it was studied, reopen its Words + Quiz steps.
 function migrate(){
