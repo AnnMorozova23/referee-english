@@ -209,7 +209,7 @@ function play(src, rate){
 }
 window.say = (id, suf) => {
   const seg = (TIMING.v||{})[id+'-'+suf]; if(!seg) return;
-  const src = 'audio/v'+id.split('-')[0]+'.mp3';
+  const src = 'v'+id.split('-')[0]+'.mp3';
   try{
     audio.pause();
     if(!audio.src.endsWith(src)) audio.src = src;
@@ -420,7 +420,7 @@ function playerHTML(id){
 function fmt(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
 function bindPlayer(id, onLine){
   const pp=$('#pp'), bar=$('#bar'), spd=$('#spd');
-  const src='audio/'+id+'.mp3';
+  const src=id+'.mp3';
   const sync=(ended)=>{
     if(!pp || !pp.isConnected) return;
     const mine = audio.src.endsWith(src);
@@ -596,6 +596,10 @@ window.resetAll = () => { const doit=()=>{ S=blank(); save(); tab('home'); };
   if(inTG && tg.showConfirm) tg.showConfirm('Точно удалить весь прогресс?', ok=>ok&&doit()); else if(confirm('Точно удалить весь прогресс?')) doit(); };
 function alertMsg(m){ if(inTG && tg.showAlert) tg.showAlert(m); else alert(m); }
 
+</script>
+<script src="travel-data.js"></script>
+<script src="travel.js"></script>
+<script>
 /* ---------- Boot ---------- */
 // If a lesson got new words after it was studied, reopen its Words + Quiz steps.
 function migrate(){
